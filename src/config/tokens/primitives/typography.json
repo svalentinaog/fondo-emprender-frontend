@@ -1,0 +1,76 @@
+{
+  "typography": {
+    "font-size": {
+      "xs": {
+        "$type": "number",
+        "$value": 12
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 14
+      },
+      "base": {
+        "$type": "number",
+        "$value": 16
+      },
+      "lg": {
+        "$type": "number",
+        "$value": 18
+      },
+      "xl": {
+        "$type": "number",
+        "$value": 20
+      },
+      "2xl": {
+        "$type": "number",
+        "$value": 24
+      },
+      "3xl": {
+        "$type": "number",
+        "$value": 40
+      },
+      "4xl": {
+        "$type": "number",
+        "$value": 48
+      }
+    },
+    "line-height": {
+      "body": {
+        "12": {
+          "$type": "number",
+          "$value": 16
+        },
+        "14": {
+          "$type": "number",
+          "$value": 20
+        },
+        "16": {
+          "$type": "number",
+          "$value": 24
+        },
+        "18": {
+          "$type": "number",
+          "$value": 28
+        }
+      },
+      "heading": {
+        "20": {
+          "$type": "number",
+          "$value": 28
+        },
+        "24": {
+          "$type": "number",
+          "$value": 32
+        },
+        "40": {
+          "$type": "number",
+          "$value": 48
+        },
+        "48": {
+          "$type": "number",
+          "$value": 56
+        }
+      }
+    }
+  }
+}

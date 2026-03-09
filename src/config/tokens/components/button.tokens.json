@@ -1,0 +1,50 @@
+{
+  "button": {
+    "lg": {
+      "px": {
+        "$type": "number",
+        "$value": "{spacing.16}"
+      },
+      "py": {
+        "$type": "number",
+        "$value": "{spacing.12}"
+      },
+      "radius": {
+        "$type": "number",
+        "$value": "{radius.12}"
+      }
+    },
+    "md": {
+      "px": {
+        "$type": "number",
+        "$value": "{spacing.16}"
+      },
+      "py": {
+        "$type": "number",
+        "$value": "{spacing.12}"
+      },
+      "radius": {
+        "$type": "number",
+        "$value": "{radius.12}"
+      }
+    },
+    "sm": {
+      "px": {
+        "$type": "number",
+        "$value": "{spacing.12}"
+      },
+      "py": {
+        "$type": "number",
+        "$value": "{spacing.8}"
+      },
+      "radius": {
+        "$type": "number",
+        "$value": "{radius.8}"
+      }
+    },
+    "gap": {
+      "$type": "number",
+      "$value": "{spacing.8}"
+    }
+  }
+}

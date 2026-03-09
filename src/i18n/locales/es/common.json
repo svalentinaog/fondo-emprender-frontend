@@ -1,0 +1,28 @@
+{
+  "button": {
+    "primary": "Principal",
+    "secondary": "Secundario",
+    "tertiary": "Tertiary",
+    "quaternary": "Cuaternario",
+    "success": "Éxito",
+    "warning": "Advertencia",
+    "info": "Información",
+    "disabled": "Deshabilitado"
+  },
+  "input": {
+    "placeholder": {
+      "name": "Ej. Juan FE",
+      "password": "**********",
+      "date": "dd/mm/aaaa",
+      "select": "Seleccionar opción..."
+    },
+    "label": {
+      "name": "Tu nombre completo",
+      "password": "Tu contraseña",
+      "document": "Seleccionar tipo de documento"
+    },
+    "error": {
+      "invalidEmail": "El correo introducido no es válido."
+    }
+  }
+}
