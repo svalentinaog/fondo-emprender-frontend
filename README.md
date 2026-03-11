@@ -1,189 +1,92 @@
-# Frontend Architecture Guide
+# Fondo Emprender Frontend
 
-Este documento resume algunas de las decisiones técnicas principales que se tomaron al construir la arquitectura del frontend.  
-La idea es dejar claro **qué se hizo y por qué**, para que cualquier persona del equipo pueda entender fácilmente cómo está pensado el proyecto.
-
----
-
-## Style Dictionary y Design Tokens 🎨
-
-Uno de los objetivos principales del proyecto fue mantener **alineados el diseño y el desarrollo**.
-
-Para lograrlo se adoptó un enfoque basado en **Design Tokens**, donde valores como:
-
-- colores
-- tipografías
-- radios de borde
-- spacing
-
-se definen primero en **Figma** y luego se exportan como tokens.
-
-Estos tokens son procesados por **Style Dictionary**, que se encarga de transformarlos automáticamente en variables que el proyecto puede consumir desde Tailwind.
-
-Esto nos permite mantener una **única fuente de verdad (Single Source of Truth)** para los estilos del sistema.
-
-### ¿Qué ventajas tiene?
-
-**Escalabilidad**
-
-Si el manual de marca cambia (por ejemplo el color primario), solo es necesario actualizar los tokens.  
-Style Dictionary recompila los estilos y la plataforma completa se actualiza.
-
-**Sin duplicación de estilos**
-
-No es necesario buscar y reemplazar valores manualmente en CSS o Tailwind.
-
-**Diseño y código sincronizados**
-
-Los valores utilizados en el código provienen directamente de los tokens definidos en Figma.
-
-**Mantenimiento a largo plazo**
-
-Los estilos se gestionan como configuración del sistema y no como valores dispersos en el código.
-
-### Mantenimiento evolutivo 🔄
-
-Cuando el equipo de diseño actualiza el manual de marca en **Figma**, el sistema de tokens permite que el cambio se refleje en toda la plataforma con un proceso muy simple.
-
-En lugar de modificar estilos manualmente en el código, el flujo consiste únicamente en actualizar los tokens y recompilarlos.
-
-### Paso 1: Reemplazar los archivos fuente
-
-El equipo de diseño exporta la nueva versión de los tokens:
-
-- `Primitives.json`
-- `Semantics.json`
-- `Components.json`
-
-El equipo de desarrollo debe **reemplazar los archivos anteriores** dentro de la carpeta de tokens del proyecto, por ejemplo:
-
-```
-src/styles/tokens/
-```
-
-### Paso 2: Recompilar los tokens
-
-Para que el proyecto absorba los nuevos valores, se debe ejecutar el siguiente comando en la raíz del proyecto:
+## Inicio rápido
 
 ```bash
-npm run tokens:build
+npm install
+npm run dev
 ```
 
-Este script ejecuta internamente:
+Otros scripts:
 
 ```bash
-style-dictionary build --config style-dictionary.config.ts
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
-Durante este proceso Style Dictionary:
+## Documentación de arquitectura
 
-- lee los archivos .json
-- resuelve referencias entre tokens
-- genera automáticamente las variables de SASS
-- genera el tema de Tailwind
+- `docs/START_HERE.md`: guía rápida para colaboradores (dónde va cada cosa)
+- `docs/ARCHITECTURE.md`: visión general de la arquitectura y responsabilidades por carpeta
+- `docs/CONVENTIONS.md`: convenciones de componentes, imports y estilos
+- `src/features/README.md`: reglas específicas para el enfoque feature-first
 
-Una vez finalizado el proceso, toda la interfaz de la plataforma reflejará los nuevos estilos sin necesidad de modificar ningún componente .tsx.
+## Estructura del proyecto (resumen)
 
-### Automatización del proceso
+Carpetas principales:
 
-Para asegurar que el entorno siempre esté sincronizado con los tokens más recientes, el archivo package.json incluye los siguientes hooks:
+- `app/`: routing y composición de páginas (Next App Router)
+- `public/`: estáticos (por ejemplo `favicon.svg`)
+- `src/components/`: componentes reutilizables (Design System + Layout)
+- `src/features/`: dominios/funcionalidades (feature-first)
+- `src/i18n/`: textos estáticos centralizados (i18next)
+- `src/providers/`: providers de React (contextos globales)
+- `src/config/tokens/`: design tokens (fuente)
+- `src/styles/generated/`: output generado (no editar manualmente)
+- `src/lib/` y `src/utils/`: compartidos transversales (no UI)
 
-```json
-"predev": "npm run tokens:build",
-"prebuild": "npm run tokens:build"
-```
+## Design Tokens (Style Dictionary + Tailwind)
 
-Esto significa que los tokens se recompilan automáticamente cuando:
+El proyecto usa Design Tokens como fuente de verdad para estilos:
 
-- se inicia el servidor de desarrollo (npm run dev)
-- se genera el build de producción (npm run build)
+- Tokens fuente: `src/config/tokens/`
+- Build de tokens: `npm run tokens:build`
+- Tema generado para Tailwind: `src/styles/generated/tailwind-theme.css`
 
-De esta forma se garantiza que el código siempre esté alineado con el diseño.
+Los tokens se recompilan automáticamente al ejecutar `npm run dev` y `npm run build` (ver `predev` y `prebuild` en `package.json`).
 
-### Referencias
+## Sistema de componentes (Design System)
 
-Style Dictionary
-https://styledictionary.com/
+El Design System vive en `src/components/ui/` y sigue una aproximación de Atomic Design:
 
-Design Tokens – W3C Community Group
-https://www.w3.org/community/design-tokens/
+- `atoms/`: piezas base (Button, Input, Typography, icons, etc.)
+- `molecules/`: composición de átomos para resolver un caso común
+- `organisms/`: secciones completas reutilizables
 
----
+Regla práctica:
 
-## Sistema de Componentes 🧱
+- si el componente es reusable entre múltiples dominios, va en `ui/`
+- si depende de reglas de negocio, flujos o copy de un dominio, va en `features/`
 
-La construcción del sistema de componentes sigue la metodología **Atomic Design**, que propone construir interfaces a partir de piezas pequeñas y reutilizables.
+## Layouts
 
-Además se aplicó el principio de **separación de responsabilidades**, lo que permite que los componentes sean más flexibles y fáciles de mantener.
+Los “layout primitives” viven en `src/components/layout/` (ej. `Container`) y se usan para composición y responsividad (grid, spacing, wrappers). No deben contener reglas de negocio.
 
-### Componentes base (Átomos)
+## Arquitectura por features (feature-first)
 
-Los componentes base como:
+La lógica de negocio y UI específica de dominio vive en `src/features/`.
 
-- Button
-- Input
-- Icon
-- Badge
+Ejemplos de dominios:
 
-se diseñaron para ser **lo más simples posible**, encargándose únicamente de la parte visual e interactiva.
+- `src/features/auth/`
+- `src/features/profile/`
+- `src/features/application/`
 
-Por ejemplo, el componente `Input` representa solo la **caja de entrada de datos**.
+## Áreas (Portal / Dashboard / CMS)
 
-No incluye directamente:
+Las grandes áreas de navegación se reflejan principalmente en `app/` (routing), usando route groups:
 
-- label
-- mensajes de error
-- textos de ayuda
+- `app/(portal)/...` para portal público
+- `app/(dashboard)/...` para dashboard de usuario (rutas autenticadas)
+- `app/(cms)/...` para CMS si vive en este mismo frontend
 
-Esto permite reutilizarlo en distintos contextos, como por ejemplo:
+## Convenciones de imports (aliases)
 
-- un buscador en el header
-- un campo de formulario
-- filtros en tablas
+Se definieron aliases para mejorar consistencia:
 
-### Componentes compuestos (Moléculas)
-
-Cuando se necesita contexto adicional, el `Input` se envuelve dentro de componentes más complejos.
-
-Por ejemplo:
-
-El componente `FormField` actúa como una Molécula. Toma el átomo puro (`Input`) y lo envuelve, añadiéndole un `<label>` en la parte superior y un mensaje de error o texto de ayuda en la parte inferior.
-
-De esta forma, el Átomo se mantiene genérico y reutilizable, pero la Molécula resuelve la necesidad específica de un formulario interactivo.
-
-![alt text](image.png)
-
-## Gestión de Textos Estáticos (i18next) 📖
-
-Aunque la plataforma de Fondo Emprender operará exclusivamente en español, se implementó **i18next** como una herramienta de arquitectura, no como un traductor convencional.
-
-La decisión técnica fue utilizarlo como un **Gestor de Contenidos Estático**.
-
-Esto significa que todos los textos de la interfaz (botones, placeholders, etiquetas, mensajes de error) se extraen de los componentes `.tsx` y se centralizan en un archivo `.json` (diccionario de la aplicación).
-
-### ¿Qué ventajas tiene?
-
-**Mantenimiento Centralizado**
-
-Evitamos el antipatrón de "Buscar y Reemplazar". Si el equipo directivo solicita cambiar un texto (ej. de "Registrarse" a "Crear cuenta de emprendedor"), no es necesario buscar en 30 pantallas distintas. Se modifica en el archivo JSON y el cambio se refleja en toda la plataforma al instante.
-
-**Código limpio y legible**
-
-Al no tener párrafos de texto "quemados" (hardcodeados) dentro de los componentes de React, los archivos `.tsx` quedan mucho más cortos y enfocados puramente en la lógica y la interfaz.
-
-**Facilita la auditoría de UX Writing**
-
-Permite a los equipos de diseño y comunicaciones revisar todo el "tono de voz" y los copys de la plataforma revisando un único documento estructurado, sin necesidad de navegar por el código fuente.
-
-**Escalabilidad a futuro**
-
-Si en algunos años los requerimientos gubernamentales exigen soporte para lenguas nativas o inglés para inversionistas, la arquitectura ya está preparada a costo cero. No habrá que reescribir la plataforma, solo añadir un nuevo JSON.
-
-### Referencias
-
-React i18next
-https://react.i18next.com/
-
-```
-
-```
+- `@components/*` → `src/components/*`
+- `@features/*` → `src/features/*`
+- `@providers/*` → `src/providers/*`
+- `@i18n` → `src/i18n/index.ts`
+- `@lib/*`, `@utils/*`, `@styles/*`, `@tokens/*`

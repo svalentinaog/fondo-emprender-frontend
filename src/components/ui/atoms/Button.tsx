@@ -12,7 +12,7 @@ type ButtonVariant =
 
 type ButtonInteraction = "Default" | "Hover" | "Focus" | "Active" | "Disabled";
 
-interface ButtonProps extends ComponentProps<"button"> {
+export interface ButtonProps extends ComponentProps<"button"> {
   variant?: ButtonVariant;
   interaction?: ButtonInteraction;
   iconLeft?: ReactNode;
@@ -25,6 +25,7 @@ export const Button = ({
   iconLeft,
   iconRight,
   className = "",
+  disabled,
   children,
   ...props
 }: ButtonProps) => {
@@ -100,7 +101,7 @@ export const Button = ({
   // 4. Disabled
   const disabledStyles =
     "bg-interaction-disabled-light text-content-disabled cursor-not-allowed opacity-50";
-  const isDisabled = interaction === "Disabled" || props.disabled;
+  const isDisabled = interaction === "Disabled" || disabled;
 
   const currentStyles = isDisabled ? disabledStyles : variantStyles[variant];
 

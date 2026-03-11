@@ -6,6 +6,7 @@
     "quaternary": "Cuaternario",
     "success": "Éxito",
     "warning": "Advertencia",
+    "danger": "Error",
     "info": "Información",
     "disabled": "Deshabilitado"
   },

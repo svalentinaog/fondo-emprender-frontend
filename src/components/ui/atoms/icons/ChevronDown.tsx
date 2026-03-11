@@ -12,9 +12,9 @@ export const ChevronDown = (props: ComponentProps<"svg">) => (
     <path
       d="M7.2002 9.59998L12.0002 14.4L16.8002 9.59998"
       stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );

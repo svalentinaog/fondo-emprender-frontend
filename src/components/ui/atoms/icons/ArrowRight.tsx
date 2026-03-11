@@ -12,16 +12,16 @@ export const ArrowRight = (props: ComponentProps<"svg">) => (
     <path
       d="M6 12.0161L17.9602 12.0161"
       stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M13.1831 16.7974L17.9999 12.0005L13.1831 7.2037"
       stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );

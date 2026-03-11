@@ -1,2 +1,6 @@
 @import "tailwindcss";
 @import "../src/styles/generated/tailwind-theme.css";
+
+@theme {
+  --font-sans: var(--font-work-sans), sans-serif;
+}

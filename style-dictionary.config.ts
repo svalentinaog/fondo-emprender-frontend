@@ -34,12 +34,17 @@ const config = {
           }
 
           const name = token.name;
+
           if (name.startsWith("color-")) {
             css += `  --color-${name.replace("color-", "")}: ${finalValue};\n`;
           } else if (name.startsWith("spacing-")) {
             css += `  --spacing-${name.replace("spacing-", "")}: ${finalValue};\n`;
           } else if (name.startsWith("radius-")) {
             css += `  --radius-${name.replace("radius-", "")}: ${finalValue};\n`;
+          } else if (name.startsWith("typography-font-size-")) {
+            css += `  --text-${name.replace("typography-font-size-", "")}: ${finalValue};\n`;
+          } else if (name.startsWith("typography-line-height-")) {
+            css += `  --leading-${name.replace("typography-line-height-", "")}: ${finalValue};\n`;
           } else {
             css += `  --${name}: ${finalValue};\n`;
           }

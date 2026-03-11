@@ -1,5 +1,6 @@
-import { ComponentProps, ReactNode, forwardRef } from "react";
-import { ChevronDown } from "@/src/components/ui/icons";
+import { forwardRef } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { ChevronDown } from "@components/ui/atoms/icons";
 
 export interface SelectProps extends Omit<ComponentProps<"button">, "value"> {
   error?: boolean;

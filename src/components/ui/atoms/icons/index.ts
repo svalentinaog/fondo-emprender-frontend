@@ -1,5 +1,6 @@
 export { ArrowLeft } from "./ArrowLeft";
 export { ArrowRight } from "./ArrowRight";
+export { Notification } from "./Notification";
 export { Eye } from "./Eye";
 export { EyeOff } from "./EyeOff";
 export { LockSecure } from "./LockSecure";

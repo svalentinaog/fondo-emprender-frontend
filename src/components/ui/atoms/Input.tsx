@@ -1,7 +1,8 @@
 "use client";
 
-import { ComponentProps, ReactNode, forwardRef, useId, useState } from "react";
-import { Eye, EyeOff, LockSecure } from "@/src/components/ui/icons";
+import { forwardRef, useId, useState } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { Eye, EyeOff, LockSecure } from "@components/ui/atoms/icons";
 
 export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   error?: boolean;

@@ -1,5 +1,6 @@
-import { ComponentProps, ReactNode, forwardRef } from "react";
-import { CalendarIcon } from "@/src/components/ui/icons";
+import { forwardRef } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { CalendarIcon } from "@components/ui/atoms/icons";
 
 export interface CalendarProps extends Omit<ComponentProps<"button">, "value"> {
   error?: boolean;
