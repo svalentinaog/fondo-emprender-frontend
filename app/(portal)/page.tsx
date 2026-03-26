@@ -5,9 +5,18 @@ import { Button } from "@components/ui/atoms/Button";
 import { Input } from "@components/ui/atoms/Input";
 import { Select } from "@components/ui/atoms/Select";
 import { Calendar } from "@components/ui/atoms/Calendar";
-import { ArrowLeft, ArrowRight, User } from "@components/ui/atoms/icons";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Settings,
+  User,
+  CalendarIcon,
+  Eye,
+} from "@components/ui/atoms/icons";
 import { Typography } from "@components/ui/atoms/Typography";
 import { Container } from "@components/layout/Container";
+import { EntrepreneurProfileCard } from "@components/ui/organisms/EntrepreneurProfileCard";
+import { MetricCards } from "@/src/components/ui/molecules/MetricCards";
 
 const Home = () => {
   // Extraemos la función de TEXTOS 😁
@@ -19,7 +28,7 @@ const Home = () => {
       <section className="w-full bg-interaction-default-main">
         {/* pero el contenido lo dejamos "encerrado" a 1440px 👇*/}
         <Container className="py-24">
-          <Typography variant="h2" className="text-content-inverse">
+          <Typography variant="h4" className="text-content-inverse">
             {/* texto quemado para el ejemplo (pero recurden no quemarlos) 👇*/}
             Ejemplo: sección con fondo full-width y de limitación de ancho
             (1440px)
@@ -29,12 +38,12 @@ const Home = () => {
 
       <section className="p-24 flex items-center justify-center">
         <Container>
-          <div className="bg-white p-32 rounded-16 shadow-lg border border-interaction-default-light w-full grid grid-cols-1 lg:grid-cols-2 gap-24">
+          <div className="bg-white p-32 rounded-16 shadow-lg border border-interaction-default-light w-full grid grid-cols-1 lg:grid-cols-1 gap-24">
             {/* ============================== */}
             {/* COLUMNA 1: PRUEBAS DE BOTONES  */}
             {/* ============================== */}
             <div className="flex flex-col items-center space-y-12 border-r border-neutral-100 pr-12">
-              <Typography variant="h2" className="mb-4">
+              <Typography variant="body1" className="mb-4">
                 {/* texto quemado para el ejemplo (pero recurden no quemarlos) 👇*/}
                 Button.tsx
               </Typography>
@@ -42,11 +51,12 @@ const Home = () => {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Button
                   variant="Primary"
-                  iconLeft={<ArrowLeft />}
-                  iconRight={<ArrowRight />}
+                  iconRight={<Settings />}
+                  iconLeft={<CalendarIcon />}
                 >
                   {t("button.primary")}
                 </Button>
+
                 <Button variant="Primary" iconRight={<ArrowRight />} />
               </div>
 
@@ -86,7 +96,7 @@ const Home = () => {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Button
                   variant="Success"
-                  iconLeft={<ArrowLeft />}
+                  iconLeft={<Eye />}
                   iconRight={<ArrowRight />}
                 >
                   {t("button.success")}
@@ -208,6 +218,20 @@ const Home = () => {
                   iconLeft={<User />}
                 />
               </div>
+            </div>
+
+            {/* ============================== */}
+            {/* COLUMNA 3: PRUEBAS DE CARD DASHBOARD  */}
+            {/* ============================== */}
+            <div className="flex flex-col gap-12">
+              <Typography variant="h1" className="mb-4 text-center">
+                EntrepreneurProfileCard.tsx
+              </Typography>
+              <Typography variant="h2" className="mb-4 text-center">
+                MetricCards.tsx
+              </Typography>
+              <EntrepreneurProfileCard />
+              <MetricCards />
             </div>
           </div>
         </Container>

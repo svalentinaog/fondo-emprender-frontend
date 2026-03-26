@@ -36,8 +36,8 @@ export const Button = ({
   // 2. Tamaños responsivos
   const sizeClasses = `
     px-12 py-8 rounded-8 gap-4 text-sm
-    md:px-16 md:py-12 md:rounded-12 md:gap-8 md:text-base
-    lg:px-24 lg:py-16 lg:rounded-12 lg:gap-8 lg:text-lg
+    md:md-px md:md-py md:rounded-12 md:gap-8 md:text-base
+    lg:lg-px lg:lg-py lg:rounded-12 lg:gap-8 lg:text-lg
   `;
 
   // 3. Variantes visuales

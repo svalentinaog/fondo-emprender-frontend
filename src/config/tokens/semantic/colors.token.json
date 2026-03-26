@@ -34,7 +34,7 @@
         },
         "light": {
           "$type": "color",
-          "$value": "{color.cerulean-blue.50}"
+          "$value": "{color.cerulean-blue.100}"
         }
       },
       "hover": {
@@ -48,7 +48,7 @@
         },
         "light": {
           "$type": "color",
-          "$value": "{color.lime.50}"
+          "$value": "{color.lime.100}"
         }
       },
       "focus": {
@@ -62,7 +62,7 @@
         },
         "light": {
           "$type": "color",
-          "$value": "{color.lime.50}"
+          "$value": "{color.lime.100}"
         }
       },
       "active": {
@@ -76,7 +76,7 @@
         },
         "light": {
           "$type": "color",
-          "$value": "{color.lime.50}"
+          "$value": "{color.lime.100}"
         }
       },
       "disabled": {
@@ -197,7 +197,7 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.interaction.default.main}"
+        "$value": "{color.interaction.default.light}"
       },
       "hover": {
         "$type": "color",
@@ -282,19 +282,19 @@
       "primary": {
         "default": {
           "$type": "color",
-          "$value": "{color.lime.500}"
+          "$value": "{color.lime.700}"
         },
         "hover": {
           "$type": "color",
-          "$value": "{color.lime.700}"
+          "$value": "{color.lime.500}"
         },
         "focus": {
           "$type": "color",
-          "$value": "{color.lime.700}"
+          "$value": "{color.lime.800}"
         },
         "active": {
           "$type": "color",
-          "$value": "{color.lime.700}"
+          "$value": "{color.lime.800}"
         }
       },
       "tertiary": {

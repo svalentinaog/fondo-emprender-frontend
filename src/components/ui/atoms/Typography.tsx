@@ -33,18 +33,18 @@ export interface TypographyProps {
 
 // 1. Tamaños y Line Heights
 const variantStyles: Record<TypographyVariant, string> = {
-  h1: "text-4xl leading-heading-48 tracking-tight",
-  h2: "text-3xl leading-heading-40 tracking-tight",
-  h3: "text-2xl leading-heading-24",
+  h1: "lg:text-4xl md:text-3xl text-2xl leading-heading-48 tracking-tight",
+  h2: "lg:text-3xl md:text-2xl text-1xl leading-heading-40 tracking-tight",
+  h3: "lg:text-2xl md:text-xl text-xl leading-heading-24",
   h4: "text-xl leading-heading-20",
   h5: "text-lg leading-body-16",
   h6: "text-base leading-body-16",
-  body1: "text-lg leading-body-16",
-  body2: "text-base leading-body-16",
+  body1: "lg:text-lg md:text-base leading-body-16",
+  body2: "lg:text-lg md:text-base leading-body-14",
   small: "text-xs leading-body-12",
   caption: "text-sm leading-body-14",
   overline: "text-xs leading-body-12 uppercase tracking-wide",
-  label: "text-base leading-body-16",
+  label: "lg:text-lg md:text-base leading-body-16",
 };
 
 // 2. Colores de Texto (Primary y Secondary)
@@ -85,7 +85,7 @@ const defaultWeights: Record<TypographyVariant, TypographyWeight> = {
   small: "regular",
   caption: "semibold",
   overline: "medium",
-  label: "semibold",
+  label: "bold",
 };
 
 // 5. Etiquetas HTML por Defecto
